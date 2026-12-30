@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3ecdf">
+  <meta name="description" content="用纯 Lua 规则引擎实现的 2048，通过 Fengari 在浏览器中本地运行。">
+  <title>2048 · Lua Edition</title>
+  <style>/*__STYLE__*/</style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="dots"></span>
+  </div>
+
+  <main class="app" id="app" aria-label="2048 游戏">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="m2">2</span><span class="m0">0</span><span class="m4">4</span><span class="m8">8</span>
+        </div>
+        <div class="brand-text">
+          <p class="eyebrow">LUA EDITION <span class="eyebrow-dot"></span> 纯 LUA 规则</p>
+          <h1>2048</h1>
+        </div>
+      </div>
+      <div class="scores" aria-label="分数">
+        <div class="score-card" id="score-card">
+          <span class="score-label">得分 <em>SCORE</em></span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="score-card score-card-best" id="best-card">
+          <span class="score-label">最高 <em>BEST</em></span>
+          <strong id="best">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="游戏工具栏">
+      <div class="meta" aria-label="牌局信息">
+        <span>步数 <strong id="moves">0</strong></span>
+        <span class="meta-sep" aria-hidden="true"></span>
+        <span>种子 <strong id="seed">#0</strong></span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btn-hint" type="button" title="提示 (H)">提示 <kbd>H</kbd></button>
+        <button class="btn btn-ghost" id="btn-undo" type="button" title="撤销 (U)" disabled>撤销 <kbd>U</kbd></button>
+        <button class="btn btn-primary" id="btn-new" type="button" title="新游戏 (N)">新游戏</button>
+      </div>
+    </section>
+
+    <section class="board-shell" aria-label="棋盘区域">
+      <div class="board" id="board" tabindex="0" role="application" aria-label="2048 棋盘，使用方向键或 WASD 移动">
+        <div class="grid" id="grid" aria-hidden="true">
+          <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+          <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+          <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+          <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+        </div>
+        <div class="tile-layer" id="tile-layer"></div>
+        <div class="motion-layer" id="motion-layer" aria-hidden="true"></div>
+        <div class="board-overlay" id="overlay" hidden>
+          <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+            <p class="overlay-kicker" id="overlay-kicker">NICE!</p>
+            <h2 id="overlay-title">你合出了 2048！</h2>
+            <p id="overlay-text">继续挑战更高的分数，看看能走多远。</p>
+            <div class="overlay-actions">
+              <button class="btn btn-primary" id="overlay-primary" type="button">继续挑战</button>
+              <button class="btn btn-ghost" id="overlay-secondary" type="button">重新开始</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="方向控制与提示">
+      <div class="dpad" role="group" aria-label="方向按钮">
+        <button class="dpad-btn" data-dir="left" type="button" aria-label="向左移动" title="向左 (A / ←)"><span class="arrow">←</span><span class="key">A</span></button>
+        <button class="dpad-btn" data-dir="up" type="button" aria-label="向上移动" title="向上 (W / ↑)"><span class="arrow">↑</span><span class="key">W</span></button>
+        <button class="dpad-btn" data-dir="down" type="button" aria-label="向下移动" title="向下 (S / ↓)"><span class="arrow">↓</span><span class="key">S</span></button>
+        <button class="dpad-btn" data-dir="right" type="button" aria-label="向右移动" title="向右 (D / →)"><span class="arrow">→</span><span class="key">D</span></button>
+      </div>
+      <div class="tip-wrap">
+        <p class="tip-label">下一步 <span>HOW TO PLAY</span></p>
+        <p class="tip" id="hint-text" aria-live="polite">使用方向键 / WASD 移动，也可以在棋盘上滑动。</p>
+        <p class="tip-foot">合并相同数字，拼出 <strong>2048</strong> · 每步自动存档</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span class="foot-badge"><i></i> LUA RULES ENGINE</span>
+      <span class="foot-sep" aria-hidden="true"></span>
+      <span>Web shell via Fengari</span>
+      <span class="foot-spacer"></span>
+      <span class="foot-key">W A S D / ARROWS</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">这个页面需要启用 JavaScript 才能运行 Lua 游戏。</p></noscript>
+
+  <script>/*__FENGARI__*/</script>
+  <script>/*__APP_JS__*/</script>
+  <script type="application/lua">/*__LUA_BUNDLE__*/</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Local saves and dependencies
+2048-save.json
+node_modules/
+package-lock.json
+
+# Tooling / OS noise
+*.log
+Thumbs.db
+.DS_Store
