@@ -2,16 +2,19 @@
 
 > 用 Lua 写规则，用浏览器或终端来玩。Lua 5.1 / LuaJIT 兼容语法内核，经 Fengari 在浏览器中本地运行。
 
+**在线试玩（GitHub Pages）：[sumaolin2024.github.io/lua-2048](https://sumaolin2024.github.io/lua-2048/)**
+
 ![2048 游戏界面](screenshots/02-gameplay.png)
 
 这是一个完整可玩的 2048：包含 4×4 棋盘、合并计分、最高分、100 步撤销、提示、胜利/失败弹层、自动存档、响应式布局和动画。**规则、状态、随机生成、撤销、提示评估和存档校验全部由 Lua 实现**；浏览器端只负责画面、输入事件和动画调度。
 
 ## 马上开始
 
-### 浏览器版（推荐，离线）
+### 浏览器版（在线 / 离线）
 
-- **双击打开** [`dist/2048.html`](dist/2048.html)：约 292 KB 的单文件，Fengari、Lua 代码、JS 和 CSS 全部内联，不需要联网、不需要本地服务器。
-- 部署到 GitHub Pages 时用 [`dist/index.html`](dist/index.html)（内容相同，文件名可直接作为站点入口）。
+- **在线试玩**：打开 [GitHub Pages 在线版](https://sumaolin2024.github.io/lua-2048/)，桌面或手机浏览器均可，无需安装任何东西。
+- **离线双击**：[`dist/2048.html`](dist/2048.html) 约 292 KB 的单文件，Fengari、Lua 代码、JS 和 CSS 全部内联，不需要联网、不需要本地服务器。
+- GitHub Pages 由 `main` 分支的 `/docs` 目录发布，`docs/index.html` 由构建脚本生成，内容与 `dist/index.html` 相同。
 - 操作：
   - 键盘：方向键或 `W A S D` 移动；`U` / `Ctrl+Z` 撤销；`H` 提示；`N` 新游戏。
   - 鼠标 / 触屏：在棋盘上滑动，或点击下方的 `← ↑ ↓ →` 按钮；提示时会高亮推荐方向。
@@ -101,6 +104,7 @@ lua-2048/
 ├─ dist/
 │  ├─ 2048.html              # 双击即玩
 │  └─ index.html             # 同内容，适合静态托管
+├─ docs/index.html           # GitHub Pages 发布入口（构建脚本自动生成）
 ├─ tests/
 │  ├─ run_tests.lua          # 24 组 Lua 测试
 │  └─ browser_smoke.js       # 可选的 53 项浏览器端到端检查 + 截图导出
@@ -140,7 +144,7 @@ lua-2048/
 
 ### 单文件构建
 
-`node scripts/build_web.js` 读取模板，把 CSS、`app.js`、`fengari-web.js` 和三份 Lua 模块（通过 `package.preload` 注册）内联到同一个 HTML。整个过程无网络请求，生成 `dist/2048.html` 与内容相同的 `dist/index.html`。这样浏览器直接以 `file://` 打开也能执行 Lua，不依赖 CDN 或本地服务器。
+`node scripts/build_web.js` 读取模板，把 CSS、`app.js`、`fengari-web.js` 和三份 Lua 模块（通过 `package.preload` 注册）内联到同一个 HTML。整个过程无网络请求，生成 `dist/2048.html`、`dist/index.html` 与 `docs/index.html`（三份内容相同）。`dist/` 里的文件可以直接双击离线运行；`docs/index.html` 是 GitHub Pages 的发布入口。这样浏览器直接以 `file://` 打开也能执行 Lua，不依赖 CDN 或本地服务器。
 
 ## 测试与验证
 

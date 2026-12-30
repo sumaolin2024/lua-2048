@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds a single-file, offline browser version:
-//   dist/2048.html  (and a copy at dist/index.html for static hosting)
+//   dist/2048.html, dist/index.html and docs/index.html (GitHub Pages source)
 // Everything (CSS, app.js, Fengari, Lua modules) is inlined, so double-clicking works.
 'use strict';
 
@@ -11,6 +11,7 @@ const root = path.resolve(__dirname, '..');
 const web = path.join(root, 'web');
 const src = path.join(root, 'src');
 const dist = path.join(root, 'dist');
+const docs = path.join(root, 'docs');
 
 function read(file) {
     return fs.readFileSync(file, 'utf8');
@@ -53,6 +54,9 @@ html = html.replace('<!doctype html>', '<!doctype html>\n<!-- Built by scripts/b
 fs.mkdirSync(dist, { recursive: true });
 fs.writeFileSync(path.join(dist, '2048.html'), html, 'utf8');
 fs.writeFileSync(path.join(dist, 'index.html'), html, 'utf8');
+fs.mkdirSync(docs, { recursive: true });
+fs.writeFileSync(path.join(docs, 'index.html'), html, 'utf8');
 
 console.log('Built ' + path.relative(root, path.join(dist, '2048.html')) + ' (' + Math.round(Buffer.byteLength(html, 'utf8') / 1024) + ' KB)');
 console.log('Built ' + path.relative(root, path.join(dist, 'index.html')) + ' (same content, ready for static hosting)');
+console.log('Built ' + path.relative(root, path.join(docs, 'index.html')) + ' (GitHub Pages entry)');
